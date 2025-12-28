@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casino des Potes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container" id="container">
+        <button class="btn-back" id="btn-back" onclick="backToMenu()" style="display:none;">⬅ MENU</button>
+
+        <div id="setup-screen">
+            <h1 class="penalty-counter">CASINO DES POTES</h1>
+            <div class="setup-box">
+                <input type="text" id="player-input" placeholder="Nom du joueur...">
+                <button onclick="addPlayer()">Ajouter</button>
+            </div>
+            <div id="player-list" class="player-list-chips"></div>
+            
+            <div id="menu-jeux" style="display:none;">
+                <h2 style="color:var(--casino-gold)">CHOISISSEZ UN JEU</h2>
+                <div class="btn-row">
+                    <button onclick="startBus()">Le Bus</button>
+                    <button onclick="startPyramid()">La Pyramide</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-screen" style="display:none; text-align: center;">
+            <div class="scoreboard" id="scoreboard">
+                <h3>Gorgées</h3>
+                <div id="score-content"></div>
+            </div>
+            
+            <h1 class="penalty-counter" id="penalties-display">0</h1>
+            <p id="game-message"></p>
+
+            <div id="pyramid-area" class="pyramid-structure" style="display:none;"></div>
+            
+            <div id="pyramid-controls" class="controls" style="display:none; margin-top: 20px;">
+                <p style="color:var(--casino-gold); font-weight: bold;">Devine la couleur :</p>
+                <div class="btn-row">
+                    <button onclick="submitPyramidGuess('red')" style="background: var(--casino-red); color: white; border: none;">ROUGE</button>
+                    <button onclick="submitPyramidGuess('black')" style="background: #000; color: white; border: 1px solid white;">NOIR</button>
+                </div>
+            </div>
+
+            <div id="bus-area" style="display:none;">
+                <div class="table-area">
+                    <div class="card"><div class="card-inner"><div class="card-back" id="deck-count">52</div></div></div>
+                    <div id="card-display" class="played-cards-zone"></div>
+                </div>
+                <div class="controls" id="controls">
+                    <div class="btn-row">
+                        <button onclick="handleBusAction('color', 'red')">Rouge</button>
+                        <button onclick="handleBusAction('color', 'black')">Noir</button>
+                        <button class="btn-violet" onclick="handleViolet()">Violet</button>
+                    </div>
+                    <div class="btn-row">
+                        <button onclick="handleBusAction('rank', 'up')">Plus (+)</button>
+                        <button onclick="handleBusAction('rank', 'down')">Moins (-)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
